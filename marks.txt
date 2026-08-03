@@ -1,0 +1,12 @@
+Student1 = Anitha
+S1marks = 78,85,92
+Student2 = Bhavani
+S2marks = 45,52,38
+Student3 = Chitra
+S3marks = 88,91,79
+Student4 =Deepa
+S4marks = 60,55,71
+Student5 = Esther
+S5marks = 95,98,89
+Student6 = Farida
+S6marks = 32,41,29
