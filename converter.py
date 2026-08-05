@@ -1,3 +1,3 @@
-kilometers = 15
+kilometers = float(input("Enter disatance in km :"))
 miles = kilometers * 0.621371
-print(f"{kilometers}km = {miles : .2f}m")
+print (f"{kilometers}km = {miles}m")
