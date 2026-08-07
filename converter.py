@@ -1,94 +1,133 @@
 def km_to_miles(km):
+    """Convert kilometers to miles."""
     return km * 0.621371
 
+
 def miles_to_km(miles):
-    return miles/0.621371
+    """Convert miles to kilometers."""
+    return miles / 0.621371
+
 
 def kg_to_pounds(kg):
+    """Convert kilograms to pounds."""
     return kg * 2.20462
 
 
 def pounds_to_kg(pounds):
+    """Convert pounds to kilograms."""
     return pounds / 2.20462
 
+
 def celsius_to_fahrenheit(c):
-    return (c * 9/5) + 32
+    """Convert Celsius to Fahrenheit."""
+    return (c * 9 / 5) + 32
 
 
 def fahrenheit_to_celsius(f):
-    return (f - 32) * 5/9
+    """Convert Fahrenheit to Celsius."""
+    return (f - 32) * 5 / 9
+
 
 def rupees_to_dollars(rupees):
+    """Convert Indian Rupees to US Dollars."""
     return rupees / 83
 
 
 def dollars_to_rupees(dollars):
-    return dollars * 83    
+    """Convert US Dollars to Indian Rupees."""
+    return dollars * 83
+
 
 def get_number(message):
+    """Read a valid numeric input from the user."""
     while True:
         try:
             value = float(input(message))
             return value
         except ValueError:
-            print("Invalid input. Please enter a number.")
+         print("Invalid input. Please enter a number.")
+
 
 def main():
+    """Display the menu and perform unit conversions."""
+
+    conversions = {
+    "1": {
+        "prompt": "Enter the Distance in kilometer: ",
+        "function": km_to_miles,
+        "input_unit": "km",
+        "output_unit": "miles",
+    },
+    "2": {
+        "prompt": "Enter the Distance in miles: ",
+        "function": miles_to_km,
+        "input_unit": "miles",
+        "output_unit": "km",
+    },
+    "3": {
+        "prompt": "Enter weight in kilograms: ",
+        "function": kg_to_pounds,
+        "input_unit": "kg",
+        "output_unit": "pounds",
+    },
+    "4": {
+        "prompt": "Enter weight in pounds: ",
+        "function": pounds_to_kg,
+        "input_unit": "pounds",
+        "output_unit": "kg",
+    },
+    "5": {
+        "prompt": "Enter temperature in Celsius: ",
+        "function": celsius_to_fahrenheit,
+        "input_unit": "°C",
+        "output_unit": "°F",
+    },
+    "6": {
+        "prompt": "Enter temperature in Fahrenheit: ",
+        "function": fahrenheit_to_celsius,
+        "input_unit": "°F",
+        "output_unit": "°C",
+    },
+    "7": {
+        "prompt": "Enter amount in Rupees: ",
+        "function": rupees_to_dollars,
+        "input_unit": "₹",
+        "output_unit": "$",
+    },
+    "8": {
+        "prompt": "Enter amount in Dollars: ",
+        "function": dollars_to_rupees,
+        "input_unit": "$",
+        "output_unit": "₹",
+    }
+}
 
     while True:
+        print("\nUnit Converter")
+        print("1. Kilometer to Miles")
+        print("2. Miles to Kilometers")
+        print("3. Kilograms to Pounds")
+        print("4. Pounds to Kilograms")
+        print("5. Celsius to Fahrenheit")
+        print("6. Fahrenheit to Celsius")
+        print("7. Rupees to Dollars")
+        print("8. Dollars to Rupees")
+        print("9. Exit")
 
-        print("\n Unit Converter")
-        print("1.Kilometer to Miles")
-        print("2.Miles to Kilometers")
-        print("3.Kilograms to Pounds")
-        print("4.Pounds to Kilograms")
-        print("5.Celsius to Fahrenheit")
-        print("6.Fahrenheit to Celsius")
-        print("7.Rupees to Dollars")
-        print("8.Dollars to Rupees")
-        print("9.Exit")
+        choice = input("Enter your choice: ")
 
-        choice = input("Enter your choice : ")
-        if choice == "1":
-             km = get_number("Enter the Disatnce in kilometer :")
-             print(f"{km} km = {km_to_miles(km):.2f} miles")
-
-
-        elif choice =="2":  
-             miles = get_number("Enter the Distance in miles :")
-             print(f"{miles} miles = {miles_to_km(miles):.2f} km")
-
-        elif choice == "3":
-             kg = get_number("Enter weight in kilograms: ")
-             print(f"{kg} kg = {kg_to_pounds(kg):.2f} pounds")
-
-        elif choice == "4":
-             pounds = get_number("Enter weight in pounds: ")
-             print(f"{pounds} pounds = {pounds_to_kg(pounds):.2f} kg")
-
-        elif choice == "5":
-            c = get_number("Enter temperature in Celsius: ")
-            print(f"{c}°C = {celsius_to_fahrenheit(c):.2f}°F")
-
-        elif choice == "6":
-            f = get_number("Enter temperature in Fahrenheit: ")
-            print(f"{f}°F = {fahrenheit_to_celsius(f):.2f}°C")
-
-        elif choice == "7":
-            rupees = get_number("Enter amount in Rupees: ")
-            print(f"₹{rupees} = ${rupees_to_dollars(rupees):.2f}") 
-
-        elif choice == "8":
-            dollars = get_number("Enter amount in Dollars: ")
-            print(f"${dollars} = ₹{dollars_to_rupees(dollars):.2f}")
-       
-
+        if choice in conversions:
+            conversion = conversions[choice]
+            value = get_number(conversion["prompt"])
+            result = conversion["function"](value)
+            print(f"{value} {conversion['input_unit']} = {result:.2f} {conversion['output_unit']}")
         elif choice == "9":
             print("Exiting conversion...")
-
-            break 
+            break
 
         else:
             print("Invalid choice")
 
-main()            
+
+if __name__ == "__main__":
+    main()
