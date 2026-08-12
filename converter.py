@@ -1,20 +1,28 @@
 def km_to_miles(km):
     """Convert kilometers to miles."""
+    if km < 0:
+        raise ValueError("Kilometers cannot be negative.")
     return km * 0.621371
 
 
 def miles_to_km(miles):
     """Convert miles to kilometers."""
+    if miles < 0:
+        raise ValueError("Miles cannot be negative.")
     return miles / 0.621371
 
 
 def kg_to_pounds(kg):
     """Convert kilograms to pounds."""
+    if kg < 0:
+        raise ValueError("Kilograms cannot be negative.")
     return kg * 2.20462
 
 
 def pounds_to_kg(pounds):
     """Convert pounds to kilograms."""
+    if pounds < 0:
+        raise ValueError("Pounds cannot be negative.")
     return pounds / 2.20462
 
 
@@ -27,15 +35,19 @@ def fahrenheit_to_celsius(f):
     """Convert Fahrenheit to Celsius."""
     return (f - 32) * 5 / 9
 
-
 def rupees_to_dollars(rupees):
     """Convert Indian Rupees to US Dollars."""
+    if rupees < 0:
+        raise ValueError("Rupees cannot be negative.")
     return rupees / 83
 
 
 def dollars_to_rupees(dollars):
     """Convert US Dollars to Indian Rupees."""
+    if dollars < 0:
+        raise ValueError("Dollars cannot be negative.")
     return dollars * 83
+
 
 
 def get_number(message):

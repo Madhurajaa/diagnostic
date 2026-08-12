@@ -12,7 +12,8 @@ try:
         for word in words:
             word = word.lower()
             word = word.strip(".,!?;:")
-            word_count[word] = word_count.get(word, 0) + 1
+            if word:
+                word_count[word] = word_count.get(word, 0) + 1
 
         sorted_words = sorted(
             word_count.items(),
