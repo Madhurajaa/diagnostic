@@ -1,3 +1,5 @@
+import argparse
+
 def km_to_miles(km):
     """Convert kilometers to miles."""
     if km < 0:
@@ -59,6 +61,54 @@ def get_number(message):
         except ValueError:
          print("Invalid input. Please enter a number.")
 
+def cli_main():
+    parser = argparse.ArgumentParser(description="Unit converter")
+
+    parser.add_argument(
+        "--from",
+        dest="from_unit",
+        required=True,
+        help="Unit to convert from"
+    )
+
+    parser.add_argument(
+        "--to",
+        dest="to_unit",
+        required=True,
+        help="Unit to convert to"
+    )
+
+    parser.add_argument(
+        "--value",
+        type=float,
+        required=True,
+        help="Value to convert"
+    )
+
+    args = parser.parse_args()
+    conversions = {
+        ("km", "miles"): (km_to_miles, "km", "miles"),
+        ("miles", "km"): (miles_to_km, "miles", "km"),
+        ("kg", "pounds"): (kg_to_pounds, "kg", "pounds"),
+        ("pounds", "kg"): (pounds_to_kg, "pounds", "kg"),
+        ("°C", "°F"): (celsius_to_fahrenheit, "°C", "°F"),
+        ("°F", "°C"): (fahrenheit_to_celsius, "°F", "°C"),
+        ("₹", "$"): (rupees_to_dollars, "₹", "$"),
+        ("$", "₹"): (dollars_to_rupees, "$", "₹"),
+    }
+    key = (args.from_unit, args.to_unit)
+
+    if key not in conversions:
+        parser.error(
+            f"Invalid conversion: {args.from_unit} to {args.to_unit}"
+        )
+    function, input_unit, output_unit = conversions[key]
+    result = function(args.value)
+
+    print(
+        f"{args.value} {input_unit} = "
+        f"{result:.2f} {output_unit}"
+    )
 
 def main():
     """Display the menu and perform unit conversions."""
@@ -142,4 +192,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--interactive", action="store_true")
+
+    args, remaining = parser.parse_known_args()
+
+    if args.interactive:
+        main()
+    else:
+        cli_main()
